@@ -1,0 +1,26 @@
+#!/bin/sh
+# KianV AION
+# Initiated by Hirosh Dabui <hirosh@dabui.de>
+# SPDX-License-Identifier: Apache-2.0
+
+# /sbin/aion-demo - fast demo init for KianV AION (boot with init=/sbin/aion-demo).
+# Skips systemd: mounts the basics, shows the system, then gives an interactive shell.
+mount -t proc     proc     /proc
+mount -t sysfs    sysfs    /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null
+mkdir -p /dev/pts /run /tmp
+mount -t devpts   devpts   /dev/pts
+mount -t tmpfs    tmpfs    /run
+mount -o remount,rw /
+hostname kianv-aion
+export HOME=/root TERM=vt100 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TTY=/dev/ttyLXU0
+
+/usr/local/bin/aion-info > $TTY 2>&1 < $TTY
+export AION_INFO_SHOWN=1    # the login shell's .profile must not print it again
+
+
+# interactive login shell with the UART as controlling terminal (job control works)
+while true; do
+  setsid -c /bin/bash -l < $TTY > $TTY 2>&1
+done

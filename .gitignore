@@ -1,0 +1,10 @@
+build/
+third_party/
+*.log
+.Xil/
+vivado*.jou
+vivado*.log
+build-*/
+.nvim/
+
+__pycache__/
